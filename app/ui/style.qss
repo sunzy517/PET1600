@@ -1,0 +1,215 @@
+/* 等离子清洗电源 HMI —— 对照现场过程画面（图2）的工业 SCADA 风格
+   浅灰底 / 白色数据框 / 细灰边框 / 青色设定值 / 方形控件 / 低饱和 */
+
+QWidget {
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "SimSun", sans-serif;
+    font-size: 13px;
+    color: #202020;
+}
+QMainWindow, #central { background: #cfcfcf; }
+QToolTip { background: #333333; color: #ffffff; border: 1px solid #000000; padding: 3px 6px; }
+
+/* ================= 顶部标题栏 ================= */
+#appHeader { background: #dedede; border-bottom: 1px solid #9a9a9a; }
+#appTitle { color: #1a1a1a; font-size: 16px; font-weight: bold; }
+#clockTime { color: #1a1a1a; font-size: 16px; font-weight: bold; font-family: Consolas, "Microsoft YaHei"; }
+#clockDate { color: #555555; font-size: 11px; }
+
+/* ================= 报警信息条 ================= */
+#banner {
+    background: #e6e6e6; color: #333333; font-size: 12px; padding: 0 10px;
+    border-bottom: 1px solid #9a9a9a;
+}
+#banner[state="alarm"] {
+    background: #ffffff; color: #b01f24; font-weight: bold;
+    border-bottom: 1px solid #9a9a9a;
+}
+#banner[state="ok"] { background: #e6e6e6; color: #333333; font-weight: normal; }
+
+/* ================= 工作区 / 设备卡片 ================= */
+QScrollArea#workScroll { background: #cfcfcf; border: none; }
+QWidget#workspace { background: #cfcfcf; }
+QFrame#devicePanel {
+    background: #f2f2f2; border: 1px solid #9a9a9a; border-radius: 0;
+}
+QLabel#deviceTitle { font-size: 15px; font-weight: bold; color: #1a1a1a; }
+QFrame#panelRule { background: #9a9a9a; border: none; }
+QLabel#sectionLabel { color: #333333; font-size: 12px; font-weight: bold; }
+
+/* 仪表读数框 */
+QFrame#readoutCard { background: #ffffff; border: 1px solid #b3b3b3; border-radius: 0; }
+QLabel#readoutCaption { color: #555555; font-size: 12px; }
+QLabel#readoutValue {
+    color: #000000; font-size: 20px; font-weight: bold;
+    font-family: Consolas, "Microsoft YaHei";
+}
+QLabel#readoutUnit { color: #555555; font-size: 11px; padding-bottom: 2px; }
+
+/* 状态胶囊 */
+QLabel#chipName { color: #333333; font-size: 12px; }
+QLabel#stateBadge { font-size: 11px; font-weight: bold; }
+
+/* 工艺设定 */
+QLabel#setLabel { color: #222222; font-size: 13px; }
+QLabel#unitLabel { color: #444444; font-size: 12px; }
+QLineEdit#svEdit {
+    background: #8fe0e8; border: 1px solid #4f8f96; border-radius: 0;
+    padding: 3px 6px; font-weight: bold; color: #062b30;
+    font-family: Consolas, "Microsoft YaHei"; font-size: 14px;
+    selection-background-color: #2d7d90; selection-color: #ffffff;
+}
+QLineEdit#svEdit:focus { border: 1px solid #1f6f7a; background: #b5eef3; }
+QLineEdit#svEdit:disabled { background: #d5d5d5; color: #777777; border-color: #aaaaaa; }
+QLineEdit#svEdit[bad="true"] { border: 2px solid #c02020; background: #ffe8e8; }
+
+/* 命令按钮 */
+QPushButton#actionBtn {
+    background: #cfe6c8; color: #17451a; border: 1px solid #6f9a67;
+    border-radius: 0; font-size: 14px; font-weight: bold; padding: 6px 18px;
+}
+QPushButton#actionBtn:hover { background: #c3ddbb; }
+QPushButton#actionBtn:pressed { background: #b5d4ac; }
+QPushButton#actionBtn:disabled { background: #d5d5d5; color: #808080; border-color: #aaaaaa; }
+QPushButton#actionBtn[on="true"] {
+    background: #8ccf4f; color: #12300a; border-color: #5d9430;
+}
+QPushButton#stopBtn {
+    background: #e6cccc; color: #5a1616; border: 1px solid #a86d6d;
+    border-radius: 0; font-size: 14px; font-weight: bold; padding: 6px 18px;
+}
+QPushButton#stopBtn:hover { background: #ddbcbc; }
+QPushButton#stopBtn:pressed { background: #d2aaaa; }
+QPushButton#stopBtn:disabled { background: #d8d8d8; color: #8a8a8a; border-color: #b0b0b0; }
+QLabel#interlockHint { color: #666666; font-size: 11px; }
+
+/* 质量指示灯 */
+QLabel#led {
+    background: #3fbf4a; border: 1px solid #2a7d31; border-radius: 4px;
+    min-width: 8px; max-width: 8px; min-height: 8px; max-height: 8px;
+}
+QLabel#led[quality="BAD"] { background: #b0b0b0; border-color: #888888; }
+QLabel#led[quality="STALE"] { background: #e0b030; border-color: #a87f14; }
+
+/* ================= 事件日志 ================= */
+QSplitter#mainSplit { background: #cfcfcf; }
+QSplitter#mainSplit::handle:vertical {
+    background: #cfcfcf; height: 6px; margin: 0 12px;
+}
+QSplitter#mainSplit::handle:vertical:hover { background: #b5b5b5; }
+#logDock { background: transparent; }
+#logDockHeader {
+    background: #e4e4e4; border: 1px solid #9a9a9a; border-radius: 0;
+    min-height: 32px; max-height: 32px;
+}
+QPushButton#logToggle {
+    background: transparent; border: none; color: #1a1a1a;
+    font-size: 13px; font-weight: bold; padding: 2px 6px;
+}
+QPushButton#logToggle:hover { color: #1f6f7a; }
+QLabel#logLatest { color: #444444; font-size: 12px; }
+QLabel#logTitle { font-weight: bold; color: #1a1a1a; }
+QTableWidget#logTable {
+    background: #ffffff; alternate-background-color: #f7f7f7;
+    gridline-color: #b8b8b8; border: 1px solid #9a9a9a; border-radius: 0;
+    selection-background-color: #cfe4f5; selection-color: #1a1a1a;
+    font-size: 12px;
+}
+QTableWidget#logTable::item { padding: 2px; }
+QTableWidget#logTable QHeaderView::section {
+    background: #dcdcdc; color: #222222; font-weight: bold;
+    border: none; border-right: 1px solid #a8a8a8;
+    border-bottom: 1px solid #a8a8a8; padding: 4px;
+}
+QComboBox#logFilter, QPushButton#logExport {
+    background: #e4e4e4; border: 1px solid #8f8f8f; border-radius: 0;
+    padding: 3px 8px; font-size: 12px;
+}
+QComboBox#logFilter:hover, QPushButton#logExport:hover { background: #dadada; }
+
+/* ================= 底部状态栏 ================= */
+#statusFooter { background: #dedede; border-top: 1px solid #9a9a9a; }
+QLabel#footCaption { color: #666666; font-size: 12px; }
+QLabel#footValue { color: #1a1a1a; font-size: 12px; font-weight: bold; }
+
+/* ================= 仿真调试条 ================= */
+QGroupBox#simBox {
+    background: #efe9d5; border: 1px solid #b3a468; border-radius: 0;
+    margin: 6px 12px 4px 12px; padding-top: 15px;
+    font-size: 12px; font-weight: normal; color: #6b5a1f;
+}
+QGroupBox#simBox::title {
+    subcontrol-origin: margin; left: 10px; top: 2px; padding: 0 4px;
+    color: #6b5a1f; font-weight: bold;
+}
+QGroupBox#simBox QCheckBox { font-size: 12px; color: #40381f; }
+QPushButton#simBtn {
+    background: #e8e8e8; border: 1px solid #8f8f8f; border-radius: 0;
+    padding: 3px 10px; font-size: 12px;
+}
+QPushButton#simBtn:hover { background: #dedede; }
+
+/* ================= 通用控件 ================= */
+QPushButton {
+    background: #e4e4e4; border: 1px solid #8c8c8c; border-radius: 0;
+    padding: 5px 10px;
+}
+QPushButton:hover { background: #dadada; }
+QPushButton:pressed { background: #c9c9c9; }
+QPushButton:disabled { background: #d8d8d8; color: #8a8a8a; border-color: #b0b0b0; }
+QScrollBar:vertical { background: #d8d8d8; width: 14px; border-left: 1px solid #b0b0b0; }
+QScrollBar::handle:vertical { background: #b0b0b0; border: 1px solid #8f8f8f; min-height: 24px; }
+QScrollBar::handle:vertical:hover { background: #999999; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar:horizontal { background: #d8d8d8; height: 14px; border-top: 1px solid #b0b0b0; }
+QScrollBar::handle:horizontal { background: #b0b0b0; border: 1px solid #8f8f8f; min-width: 24px; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+
+/* ================= 通道模式（保留原结构） ================= */
+#topbar { background: #dedede; border-bottom: 1px solid #9a9a9a; }
+#brand { color: #b01f24; font-size: 32px; font-weight: bold; font-family: "Arial Black", "Microsoft YaHei"; }
+#brandSub { color: #666666; font-size: 10px; letter-spacing: 2px; }
+#alarmHead { background: #d4d4d4; border: 1px solid #9a9a9a; font-weight: bold; }
+#alarmCell { background: #ffffff; border: 1px solid #a8a8a8; }
+#alarmText { color: #b01f24; }
+QPushButton#ackBtn { background: #e4e4e4; border: 1px solid #8c8c8c; padding: 6px 16px; }
+QPushButton#ackBtn:pressed { background: #c9c9c9; }
+#plcLabel { font-size: 12px; color: #333333; }
+QFrame#panel { background: #f2f2f2; border: 1px solid #9a9a9a; border-radius: 0; }
+QLabel#panelTitle { font-weight: bold; font-size: 15px; color: #1a1a1a; }
+QFrame#panelLine { background: #9a9a9a; max-height: 2px; min-height: 2px; border: none; }
+QLabel#rangeHint { color: #666666; font-size: 12px; }
+QLabel#indName { color: #333333; font-size: 13px; }
+QTableWidget#chTable {
+    background: #ffffff; alternate-background-color: #f7f7f7;
+    gridline-color: #b8b8b8; border: 1px solid #9a9a9a;
+    selection-background-color: #cfe4f5; selection-color: #1a1a1a;
+}
+QTableWidget#chTable::item { padding: 2px; }
+QTableWidget#chTable QHeaderView::section {
+    background: #dcdcdc; color: #222222; font-weight: bold;
+    border: none; border-right: 1px solid #a8a8a8;
+    border-bottom: 1px solid #a8a8a8; padding: 4px;
+}
+QLabel#headCell { background: #dcdcdc; font-weight: bold; color: #1a1a1a; border: 1px solid #a8a8a8; }
+QLabel#cellPlain { background: transparent; }
+QComboBox#optCombo {
+    background: #e4e4e4; border: 1px solid #8f8f8f; border-radius: 0; padding: 4px 6px;
+}
+QComboBox#optCombo:disabled { background: #d8d8d8; color: #8a8a8a; }
+QComboBox#optCombo QAbstractItemView {
+    background: #ffffff; selection-background-color: #cfe4f5; selection-color: #1a1a1a;
+}
+QPushButton#runBtn { background: #e4e4e4; border: 1px solid #8c8c8c; font-weight: bold; padding: 6px 14px; }
+QPushButton#runBtn[run="true"] { background: #4caf50; color: #ffffff; border-color: #2a7d31; }
+QPushButton#runBtn[pending="true"] { background: #e8c34a; color: #3d3008; border-color: #a8861c; }
+QPushButton#runBtn:disabled { background: #d8d8d8; color: #8a8a8a; border-color: #b0b0b0; }
+QFrame#actCard { background: #ffffff; border: 1px solid #b3b3b3; border-radius: 0; }
+QLabel#actValue { font-weight: bold; font-size: 16px; color: #000000; }
+QLabel#badge { border: 1px solid #5f5f5f; padding: 3px 10px; font-weight: bold; color: #ffffff; }
+#summaryBar { background: #e4e4e4; border: 1px solid #9a9a9a; }
+QLabel#sumLabel { font-weight: bold; }
+QLabel#sumValue { font-size: 17px; font-weight: bold; color: #000000; }
+QPushButton#pageTab { background: #dcdcdc; border: 1px solid #8f8f8f; padding: 8px 4px; font-size: 13px; }
+QPushButton#pageTab:checked { background: #8ccf4f; color: #12300a; font-weight: bold; border-color: #5d9430; }
+QPushButton#pageTab:disabled { background: #e0e0e0; color: #9a9a9a; }
+#toast { background: #333333; color: #ffffff; padding: 5px 10px; border: 1px solid #000000; }
